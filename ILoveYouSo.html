@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Luisteren…</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: sans-serif;
+      font-size: 2em;
+    }
+    button {
+      padding: 20px 40px;
+      font-size: 1.5em;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: white;
+      color: black;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  🎵 Luisteren…
+
+  <!-- Startknop -->
+  <button id="startBtn">▶︎ Start muziek</button>
+
+  <!-- Audio element, verborgen -->
+  <audio id="player" src="The Walters -- I Love You So.mp3"></audio>
+
+  <script>
+    const button = document.getElementById('startBtn');
+    const player = document.getElementById('player');
+
+    button.addEventListener('click', function() {
+      player.play();        // start muziek
+      button.style.display = 'none'; // verberg knop
+    });
+
+    // Optioneel: als je wilt dat het automatisch stopt bij einde
+    player.addEventListener('ended', () => {
+      button.style.display = 'block'; // knop weer zichtbaar
+    });
+  </script>
+
+</body>
+</html>
